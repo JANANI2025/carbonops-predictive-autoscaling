@@ -13,6 +13,8 @@ data/*
 !data/.gitkeep
 artifacts/*
 !artifacts/.gitkeep
+!artifacts/target_channel_0_metrics.json
+!artifacts/target_channel_1_metrics.json
 *.csv
 *.joblib
 *.model
