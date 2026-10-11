@@ -1,0 +1,50 @@
+
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <meta name="description" content="CarbonOps workload forecasting and carbon-aware capacity research dashboard">
+    <title>{% block title %}CarbonOps{% endblock %} | Cloud Workload Intelligence</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <aside class="sidebar">
+        <a class="brand" href="{{ url_for('main.index') }}">
+            <span class="brand-mark">C</span>
+            <span>Carbon<span class="brand-green">Ops</span></span>
+        </a>
+
+        <a class="nav-item {% if request.endpoint == 'main.index' %}active{% endif %}"
+           href="{{ url_for('main.index') }}">Evaluation overview</a>
+
+        <a class="nav-item {% if request.endpoint == 'main.forecasting' %}active{% endif %}"
+           href="{{ url_for('main.forecasting') }}">Normal Demo &amp; Forecasts</a>
+
+        <a class="nav-item {% if request.endpoint == 'main.about' %}active{% endif %}"
+           href="{{ url_for('main.about') }}">About &amp; methodology</a>
+
+       
+        <div class="sidebar-foot"><i></i> Local environment</div>
+    </aside>
+
+    <main class="main">
+        <header class="topbar">
+            <div>
+                <div class="eyebrow">CLOUD RESOURCE INTELLIGENCE</div>
+                <h1>{% block page_title %}{% endblock %}</h1>
+            </div>
+            <span class="status-pill"><i></i> Simulation prototype</span>
+        </header>
+
+        {% block content %}{% endblock %}
+
+        <footer>
+            CarbonOps · Research prototype · Forecast-led policy simulation only; no cloud resources are provisioned.
+        </footer>
+    </main>
+
+    <script src="{{ url_for('static', filename='app.js') }}" defer></script>
+    {% block scripts %}{% endblock %}
+</body>
+</html>

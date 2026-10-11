@@ -1,0 +1,66 @@
+{
+  "project": "CarbonOps",
+  "python_syntax_check": {
+    "passed": 12,
+    "failed": 0,
+    "files": [
+      {
+        "file": "train.py",
+        "status": "PASS"
+      },
+      {
+        "file": "run.py",
+        "status": "PASS"
+      },
+      {
+        "file": "app/routes.py",
+        "status": "PASS"
+      },
+      {
+        "file": "app/__init__.py",
+        "status": "PASS"
+      },
+      {
+        "file": "src/carbon_policy.py",
+        "status": "PASS"
+      },
+      {
+        "file": "src/data_pipeline.py",
+        "status": "PASS"
+      },
+      {
+        "file": "src/__init__.py",
+        "status": "PASS"
+      },
+      {
+        "file": "src/modeling.py",
+        "status": "PASS"
+      },
+      {
+        "file": "tests/test_flask_app.py",
+        "status": "PASS"
+      },
+      {
+        "file": "tests/test_data_pipeline.py",
+        "status": "PASS"
+      },
+      {
+        "file": "tests/test_policy.py",
+        "status": "PASS"
+      },
+      {
+        "file": "scripts/verify_project.py",
+        "status": "PASS"
+      }
+    ]
+  },
+  "pytest": {
+    "status": "BLOCKED_IN_BUILD_ENVIRONMENT",
+    "reason": "Flask is not installed in the archive-building environment; requirements.txt includes Flask. Run python -m pip install -r requirements.txt and python -m pytest -q locally."
+  },
+  "live_dataset_training": {
+    "status": "NOT_RUN_IN_BUILD_ENVIRONMENT",
+    "reason": "The user's Hugging Face dataset cache and Windows environment are not available to this build process. No trained metrics are fabricated; run train.py locally."
+  },
+  "created_utc": "2026-10-10T12:35:52.831792+00:00"
+}
