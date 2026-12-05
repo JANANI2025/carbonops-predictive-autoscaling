@@ -102,12 +102,9 @@ python train.py --hf-dataset Salesforce/lotsa_data --hf-config alibaba_cluster_t
 `--chunk-rows` controls feature chunk size (default 200,000). `--work-dir` changes the disk cache location. Use `--keep-cache` only when you need to audit or reuse the generated chunks. If the process fails, keep the traceback and `artifacts/dataset_summary.json`; do not report a failed run as trained.
 
 
-## Does the implementation fully satisfy the title?
-**Partially—not yet as a production or end-to-end autoscaler.** It implements the predictive-model training/evaluation workflow and a forecast-informed, assumption-based capacity/carbon policy simulator. The demo explorer uses saved held-out predictions. The button that carries a prediction into Advanced Optimization connects those two parts for demonstration.
-
 The following parts of the title remain future work and must not be claimed as already implemented:
 1. **Live predictive autoscaling:** no live metrics collector, rolling feature builder for new incoming telemetry, inference service, cloud API integration, or scale action.
 2. **Carbon-aware optimization:** no real-time grid-carbon API, region selection, joint spatial/temporal optimization, migration scheduler, or carbon-intensity forecast. The current engine compares user-entered carbon assumptions.
 3. **Operational validation:** no real cloud experiment, measured energy telemetry, or validated cost/carbon savings.
 
-A defensible current description is: *“XGBoost workload forecasting with a carbon-aware capacity-policy simulation evaluated on saved Alibaba/LOTSA workload traces.”* To claim end-to-end carbon-aware predictive autoscaling, implement and evaluate the missing live inference, optimization, and provider-actuation components separately.
+
